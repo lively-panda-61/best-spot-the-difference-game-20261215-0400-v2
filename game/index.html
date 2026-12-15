@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Vault — Spot the Difference</title>
+<meta name="description" content="Six clockwork workshops, fifty-two planted differences. Study the twins, ring every change before the clock runs out.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <canvas id="brand-gear" width="52" height="52" aria-hidden="true"></canvas>
+      <div>
+        <h1>The Clockmaker's Vault</h1>
+        <p>Spot the difference · six workshops · 52 differences</p>
+      </div>
+    </div>
+    <nav id="scene-tabs" aria-label="Workshops"></nav>
+    <div id="hud" aria-live="polite">
+      <div class="hud-box" id="hud-left-box">
+        <span class="hud-label">Differences left</span>
+        <strong id="hud-left">7</strong>
+        <span id="hud-dots"></span>
+      </div>
+      <div class="hud-box" id="hud-time-box">
+        <span class="hud-label">Time</span>
+        <strong id="hud-time">2:30</strong>
+        <span class="time-track"><span id="time-fill"></span></span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Score</span>
+        <strong id="hud-score">0</strong>
+        <span id="hud-combo"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="menu" hidden>
+      <div class="menu-intro">
+        <h2>Six workshops. Two twins in every room. Fifty-two things quietly wrong.</h2>
+        <p>Study each pair of near-identical workshops and ring every planted difference —
+        a waned moon, a stencil that changed its word, a gear short of teeth. Finds chain into
+        combos, a miss costs five seconds, and hints ring one hiding change for a price.</p>
+        <div class="difficulty-row" role="group" aria-label="Difficulty">
+          <span>Difficulty</span>
+          <div id="difficulty-buttons"></div>
+        </div>
+        <p class="keys-line">Mouse or touch on either picture · arrow keys aim, <kbd>Enter</kbd> spots ·
+        <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>M</kbd> sound</p>
+      </div>
+      <div id="scene-cards"></div>
+    </section>
+
+    <section id="hunt" hidden>
+      <div id="panels">
+        <figure class="panel-wrap" id="wrap-left">
+          <figcaption>THE WORKSHOP</figcaption>
+          <canvas id="panel-left" width="800" height="600" tabindex="0"
+            aria-label="Original workshop picture. Click a difference, or aim with arrow keys and press Enter."></canvas>
+        </figure>
+        <figure class="panel-wrap" id="wrap-right">
+          <figcaption>THE TWIN — what changed?</figcaption>
+          <canvas id="panel-right" width="800" height="600" tabindex="0"
+            aria-label="Twin workshop picture with planted differences. Click a difference, or aim with arrow keys and press Enter."></canvas>
+        </figure>
+      </div>
+      <div id="hunt-bar">
+        <div id="scene-caption"></div>
+        <div id="hunt-message" aria-live="polite"></div>
+        <div class="hunt-buttons">
+          <button id="btn-hint" type="button">Hint <span id="hint-count"></span> <kbd>H</kbd></button>
+          <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+          <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
+          <button id="btn-menu" type="button">Workshops</button>
+          <button id="btn-sound" type="button">Sound on <kbd>M</kbd></button>
+        </div>
+      </div>
+      <p class="keys-line">Click either picture · arrows + <kbd>Enter</kbd> aim by keyboard ·
+      a miss costs 5s · finds chain into combo score</p>
+    </section>
+
+    <div id="overlay" hidden>
+      <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-stars"></p>
+        <p id="overlay-text"></p>
+        <ul id="overlay-list"></ul>
+        <div class="overlay-buttons">
+          <button id="btn-next" type="button">Next workshop</button>
+          <button id="btn-replay" type="button">Hunt again</button>
+          <button id="btn-overlay-menu" type="button">All workshops</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
